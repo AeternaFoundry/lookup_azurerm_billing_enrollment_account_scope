@@ -4,11 +4,17 @@ Map of billing_enrollment_account_scope_lookup, attributes below
 Required:
     - billing_account_name
     - enrollment_account_name
+Optional:
+    - timeouts (block):
+        - read (optional)
 EOT
 
   type = map(object({
     billing_account_name    = string
     enrollment_account_name = string
+    timeouts = optional(object({
+      read = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
